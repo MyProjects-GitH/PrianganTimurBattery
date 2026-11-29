@@ -12,6 +12,7 @@
         rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/detail_aki.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
 </head>
 
 <body>
@@ -31,7 +32,9 @@
 
                 <article class="product-detail-card" id="product-detail" hidden>
                     <div class="product-detail-image">
-                        <img id="product-image" alt="">
+                        <a id="product-image-link" href="" aria-label="Perbesar foto produk">
+                            <img id="product-image" alt="">
+                        </a>
                     </div>
                     <div class="product-detail-content">
                         <p class="detail-kicker">Detail Produk</p>
@@ -103,13 +106,13 @@
                 ['CCA', '530 CCA']
             ],
             'img/Mobil/img 7.png': [
-                ['Merek', 'Inobatterie Energia Vincente'],
+                ['Merek', 'LN3 INCOE MF'],
                 ['Kode model', '36B20L (NS40ZL)'],
                 ['Tegangan', '12 V'],
-                ['Kapasitas', '35 Ah']
+                ['Kapasitas', '80 Ah']
             ],
             'img/Mobil/img 8.jpg': [
-                ['Merek', 'Inobatterie Energia Vincente'],
+                ['Merek', 'Unobatterie Energia Vincente'],
                 ['Kode model', '36B20L (NS40ZL)'],
                 ['Tegangan', '12 V'],
                 ['Kapasitas', '35 Ah']
@@ -149,8 +152,10 @@
         };
 
         if (name && category && image && image.startsWith('img/') && !image.split('/').includes('..')) {
+            document.querySelector('#product-image-link').href = image;
             document.querySelector('#product-image').src = image;
             document.querySelector('#product-image').alt = name;
+            document.querySelector('#product-image-link').setAttribute('aria-label', `Perbesar foto ${name}`);
             document.querySelector('#product-category').textContent = category;
             document.querySelector('#product-name').textContent = name;
             const specificationList = document.querySelector('#product-specifications');
@@ -176,6 +181,62 @@
             detail.hidden = false;
         } else {
             error.hidden = false;
+        }
+    </script>
+    <script type="module">
+        import PhotoSwipeLightbox from 'https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.js';
+
+        const imageLink = document.querySelector('#product-image-link');
+        const productImage = document.querySelector('#product-image');
+
+        if (imageLink.getAttribute('href')) {
+            const updateImageDimensions = () => {
+                if (!productImage.naturalWidth || !productImage.naturalHeight) {
+                    return;
+                }
+
+                imageLink.dataset.pswpWidth = productImage.naturalWidth;
+                imageLink.dataset.pswpHeight = productImage.naturalHeight;
+            };
+
+            productImage.addEventListener('load', updateImageDimensions);
+            updateImageDimensions();
+
+            const lightbox = new PhotoSwipeLightbox({
+                gallery: '.product-detail-image',
+                children: 'a',
+                pswpModule: () => import('https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.js'),
+                showHideAnimationType: 'zoom'
+            });
+
+            let lightboxHistoryEntry = false;
+            let previousHistoryState = null;
+
+            lightbox.on('afterInit', () => {
+                previousHistoryState = window.history.state;
+                window.history.pushState(previousHistoryState, '', window.location.href);
+                lightboxHistoryEntry = true;
+            });
+
+            lightbox.on('destroy', () => {
+                if (!lightboxHistoryEntry) {
+                    return;
+                }
+
+                window.history.replaceState(previousHistoryState, '', window.location.href);
+                lightboxHistoryEntry = false;
+            });
+
+            window.addEventListener('popstate', () => {
+                if (!lightboxHistoryEntry) {
+                    return;
+                }
+
+                lightboxHistoryEntry = false;
+                lightbox.pswp?.close();
+            });
+
+            lightbox.init();
         }
     </script>
 </body>

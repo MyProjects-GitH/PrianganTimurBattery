@@ -283,10 +283,6 @@ body {
     transition: transform 0.35s ease;
 }
 
-.product-card:hover .product-image {
-    transform: scale(1.07);
-}
-
 .product-tag {
     position: absolute;
     top: 14px;

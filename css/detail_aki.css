@@ -48,6 +48,13 @@
     background: #f1f3f6;
 }
 
+.product-detail-image a {
+    display: block;
+    height: 100%;
+    min-height: inherit;
+    cursor: zoom-in;
+}
+
 .product-detail-image img {
     display: block;
     width: 100%;
