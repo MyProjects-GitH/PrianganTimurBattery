@@ -163,6 +163,10 @@
 }
 
 @media (max-width: 700px) {
+    .detail-main * {
+        font-size: 0.8rem;
+    }
+
     .detail-nav-link,
     .detail-back-link {
         display: none;
