@@ -196,11 +196,9 @@
         });
 
         let lightboxHistoryEntry = false;
-        let previousHistoryState = null;
 
         lightbox.on('afterInit', () => {
-            previousHistoryState = window.history.state;
-            window.history.pushState(previousHistoryState, '', window.location.href);
+            window.history.pushState(window.history.state, '', window.location.href);
             lightboxHistoryEntry = true;
         });
 
@@ -209,8 +207,8 @@
                 return;
             }
 
-            window.history.replaceState(previousHistoryState, '', window.location.href);
             lightboxHistoryEntry = false;
+            window.history.back();
         });
 
         window.addEventListener('popstate', () => {
