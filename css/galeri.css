@@ -123,6 +123,29 @@ body {
 	box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
 }
 
+.gallery-photo-hint {
+	position: absolute;
+	right: 10px;
+	bottom: 10px;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 10px;
+	border-radius: 999px;
+	background: rgba(15, 23, 42, 0.75);
+	color: #ffffff;
+	font-size: 0.78rem;
+	font-weight: 600;
+	pointer-events: none;
+}
+
+.gallery-photo-hint svg {
+	width: 16px;
+	height: 16px;
+	flex: 0 0 16px;
+}
+
 .gallery-card-tall {
 	grid-row: span 2;
 }
