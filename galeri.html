@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="css/galeri.css">
     <link rel="stylesheet" href="responsive/galeri.css">
     <link rel="stylesheet" href="responsive/nav.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
 </head>
 
 <body>
@@ -44,42 +45,42 @@
                 </div>
 
                 <div class="gallery-grid">
-                    <button class="gallery-card" type="button" data-category="lainnya"
-                        data-title="Foto galeri 1" data-image="img/Gallery/img 1.png">
+                    <a class="gallery-card" href="img/Gallery/img 1.png" data-category="lainnya"
+                        data-pswp-width="1122" data-pswp-height="1402" data-pswp-caption="Foto galeri 1">
                         <img src="img/Gallery/img 1.png" alt="Foto galeri 1" loading="lazy">
-                    </button>
-                    <button class="gallery-card" type="button" data-category="lainnya"
-                        data-title="Foto galeri 2" data-image="img/Gallery/img 2.png">
+                    </a>
+                    <a class="gallery-card" href="img/Gallery/img 2.png" data-category="lainnya"
+                        data-pswp-width="1223" data-pswp-height="1286" data-pswp-caption="Foto galeri 2">
                         <img src="img/Gallery/img 2.png" alt="Foto galeri 2" loading="lazy">
-                    </button>
-                    <button class="gallery-card" type="button" data-category="lainnya"
-                        data-title="Foto galeri 3" data-image="img/Gallery/img 3.png">
+                    </a>
+                    <a class="gallery-card" href="img/Gallery/img 3.png" data-category="lainnya"
+                        data-pswp-width="1086" data-pswp-height="1448" data-pswp-caption="Foto galeri 3">
                         <img src="img/Gallery/img 3.png" alt="Foto galeri 3" loading="lazy">
-                    </button>
-                    <button class="gallery-card" type="button" data-category="lainnya"
-                        data-title="Foto galeri 4" data-image="img/Gallery/img 4.jpg">
+                    </a>
+                    <a class="gallery-card" href="img/Gallery/img 4.jpg" data-category="lainnya"
+                        data-pswp-width="896" data-pswp-height="1190" data-pswp-caption="Foto galeri 4">
                         <img src="img/Gallery/img 4.jpg" alt="Foto galeri 4" loading="lazy">
-                    </button>
-                    <button class="gallery-card" type="button" data-category="lainnya"
-                        data-title="Foto galeri 5" data-image="img/Gallery/img 5.jpg">
+                    </a>
+                    <a class="gallery-card" href="img/Gallery/img 5.jpg" data-category="lainnya"
+                        data-pswp-width="896" data-pswp-height="1190" data-pswp-caption="Foto galeri 5">
                         <img src="img/Gallery/img 5.jpg" alt="Foto galeri 5" loading="lazy">
-                    </button>
-                    <button class="gallery-card" type="button" data-category="lainnya"
-                        data-title="Foto galeri 6" data-image="img/Gallery/img 6.jpg">
+                    </a>
+                    <a class="gallery-card" href="img/Gallery/img 6.jpg" data-category="lainnya"
+                        data-pswp-width="896" data-pswp-height="1190" data-pswp-caption="Foto galeri 6">
                         <img src="img/Gallery/img 6.jpg" alt="Foto galeri 6" loading="lazy">
-                    </button>
-                    <button class="gallery-card" type="button" data-category="lainnya"
-                        data-title="Foto galeri 7" data-image="img/Gallery/img 7.jpg">
+                    </a>
+                    <a class="gallery-card" href="img/Gallery/img 7.jpg" data-category="lainnya"
+                        data-pswp-width="2448" data-pswp-height="3264" data-pswp-caption="Foto galeri 7">
                         <img src="img/Gallery/img 7.jpg" alt="Foto galeri 7" loading="lazy">
-                    </button>
-                    <button class="gallery-card" type="button" data-category="lainnya"
-                        data-title="Foto galeri 8" data-image="img/Gallery/img 8.jpg">
+                    </a>
+                    <a class="gallery-card" href="img/Gallery/img 8.jpg" data-category="lainnya"
+                        data-pswp-width="1836" data-pswp-height="3264" data-pswp-caption="Foto galeri 8">
                         <img src="img/Gallery/img 8.jpg" alt="Foto galeri 8" loading="lazy">
-                    </button>
-                    <button class="gallery-card" type="button" data-category="lainnya"
-                        data-title="Foto galeri 9" data-image="img/Gallery/img 9.jpg">
+                    </a>
+                    <a class="gallery-card" href="img/Gallery/img 9.jpg" data-category="lainnya"
+                        data-pswp-width="2448" data-pswp-height="3264" data-pswp-caption="Foto galeri 9">
                         <img src="img/Gallery/img 9.jpg" alt="Foto galeri 9" loading="lazy">
-                    </button>
+                    </a>
                 </div>
                 <p class="empty-gallery" hidden>Belum ada foto untuk kategori ini.</p>
             </div>
@@ -181,57 +182,20 @@
         </div>
     </footer>
 
-    <dialog class="lightbox" aria-label="Pratinjau foto">
-        <button class="lightbox-close" type="button" aria-label="Tutup pratinjau">&times;</button>
-        <img class="lightbox-image" src="" alt="">
-        <p class="lightbox-caption"></p>
-    </dialog>
+    <script type="module">
+        import PhotoSwipeLightbox from 'https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.js';
 
-    <script>
-        const filterButtons = document.querySelectorAll('.filter-button');
-        const galleryCards = document.querySelectorAll('.gallery-card');
-        const emptyGallery = document.querySelector('.empty-gallery');
-        const lightbox = document.querySelector('.lightbox');
-        const lightboxImage = document.querySelector('.lightbox-image');
-        const lightboxCaption = document.querySelector('.lightbox-caption');
-
-        filterButtons.forEach((button) => {
-            button.addEventListener('click', () => {
-                const filter = button.dataset.filter;
-                let visibleCount = 0;
-                filterButtons.forEach((item) => {
-                    const isActive = item === button;
-                    item.classList.toggle('is-active', isActive);
-                    item.setAttribute('aria-pressed', isActive);
-                });
-                galleryCards.forEach((card) => {
-                    const isVisible = filter === 'all' || card.dataset.category === filter;
-                    card.hidden = !isVisible;
-                    if (isVisible) visibleCount += 1;
-                });
-                emptyGallery.hidden = visibleCount !== 0;
-            });
+        const lightbox = new PhotoSwipeLightbox({
+            gallery: '.gallery-grid',
+            children: 'a.gallery-card',
+            pswpModule: () => import('https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.js'),
+            loop: true,
+            zoom: true,
+            wheelToZoom: true,
+            showHideAnimationType: 'zoom'
         });
 
-        galleryCards.forEach((card) => {
-            card.addEventListener('click', () => {
-                lightboxImage.src = card.dataset.image;
-                lightboxImage.alt = card.dataset.title;
-                lightboxCaption.textContent = card.dataset.title;
-                document.body.style.overflow = 'hidden';
-                lightbox.showModal();
-            });
-        });
-
-        const closeLightbox = () => {
-            lightbox.close();
-            document.body.style.overflow = '';
-        };
-
-        document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
-        lightbox.addEventListener('click', (event) => {
-            if (event.target === lightbox) closeLightbox();
-        });
+        lightbox.init();
     </script>
     <script src="js/nav.js" defer></script>
 </body>
