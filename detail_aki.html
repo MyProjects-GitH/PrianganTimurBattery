@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Aki | Priangan Timur Battery</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/detail_aki.css">
+</head>
+
+<body>
+    <header class="navbar detail-navbar">
+        <div class="container nav-inner">
+            <div class="logo">
+                <a href="index.html"><span>PRIANGAN TIMUR <span class="brand-red">BATTERY</span></span></a>
+            </div>
+            <a class="detail-nav-link" href="merk_aki.html">Kembali ke Merk Aki</a>
+        </div>
+    </header>
+
+    <main class="detail-main">
+        <section class="product-detail-section">
+            <div class="container">
+                <a class="detail-back-link" href="merk_aki.html">← Kembali ke katalog</a>
+
+                <article class="product-detail-card" id="product-detail" hidden>
+                    <div class="product-detail-image">
+                        <img id="product-image" alt="">
+                    </div>
+                    <div class="product-detail-content">
+                        <p class="detail-kicker">Detail Produk</p>
+                        <span class="detail-category" id="product-category"></span>
+                        <h1 id="product-name"></h1>
+                        <p class="detail-description">Hubungi kami untuk informasi harga, ketersediaan, dan kecocokan
+                            aki dengan kendaraan atau perangkat Anda.</p>
+                        <section class="product-specifications" aria-labelledby="specifications-title">
+                            <h2 id="specifications-title">Spesifikasi Aki</h2>
+                            <dl class="specification-list" id="product-specifications"></dl>
+                            <p class="specification-note" id="specifications-note"></p>
+                        </section>
+                        <a class="detail-contact-link" id="product-contact" href="#" target="_blank" rel="noopener">
+                            Tanya ketersediaan melalui WhatsApp
+                        </a>
+                    </div>
+                </article>
+
+                <div class="detail-error" id="detail-error" role="status" hidden>
+                    <h1>Detail produk tidak ditemukan</h1>
+                    <p>Silakan pilih produk dari katalog Merk Aki.</p>
+                    <a class="detail-contact-link" href="merk_aki.html">Kembali ke katalog</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© 2026 Priangan Timur Battery. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get('name');
+        const category = params.get('category');
+        const image = params.get('image');
+        const detail = document.querySelector('#product-detail');
+        const error = document.querySelector('#detail-error');
+
+        const specificationsByImage = {
+            'img/Mobil/img 1.jpeg': [['Merek', 'Delkor']],
+            'img/Mobil/img 2.png': [
+                ['Teknologi', 'EFB'],
+                ['Kode model', 'Q-85 / 115D23R'],
+                ['Tegangan', '12 V'],
+                ['Kapasitas', '70 Ah'],
+                ['CCA', '660 CCA']
+            ],
+            'img/Mobil/img 3.jpg': [
+                ['Teknologi', 'GS Hybrid'],
+                ['Kode model', '32B20R (NS40)']
+            ],
+            'img/Mobil/img 4.jpg': [
+                ['Teknologi', 'GS Maintenance Free'],
+                ['Kode model', '46B24R (NS60)']
+            ],
+            'img/Mobil/img 5.jpg': [
+                ['Teknologi', 'GS Maintenance Free'],
+                ['Kode model', '36B20L (NS40ZL)']
+            ],
+            'img/Mobil/img 6.jpg': [
+                ['Kode model', '65D26R (NS70)'],
+                ['Tegangan', '12 V'],
+                ['Kapasitas', '65 Ah'],
+                ['CCA', '530 CCA']
+            ],
+            'img/Mobil/img 7.png': [
+                ['Merek', 'Inobatterie Energia Vincente'],
+                ['Kode model', '36B20L (NS40ZL)'],
+                ['Tegangan', '12 V'],
+                ['Kapasitas', '35 Ah']
+            ],
+            'img/Mobil/img 8.jpg': [
+                ['Merek', 'Inobatterie Energia Vincente'],
+                ['Kode model', '36B20L (NS40ZL)'],
+                ['Tegangan', '12 V'],
+                ['Kapasitas', '35 Ah']
+            ],
+            'img/Mobil Mainan/img 1.png': [
+                ['Merek/tipe', 'Dry Plus+ 6-4.5'],
+                ['Tegangan', '6 V'],
+                ['Kapasitas', '4.5 Ah / 10HR']
+            ],
+            'img/UPS/img 1.jpeg': [
+                ['Jenis', 'VRLA / Sealed Lead Acid'],
+                ['Tegangan', '12 V'],
+                ['Kapasitas', '7.5 Ah / 20HR']
+            ],
+            'img/Sepeda Listrik/img 1.jpg': [
+                ['Merek/tipe', 'TIANNENG TNE12-25'],
+                ['Tegangan', '12 V'],
+                ['Kapasitas', '25 Ah'],
+                ['Jenis', 'Deep cycle, AGM GEL']
+            ],
+            'img/Motor Listrik/img 1.png': [
+                ['Merek/tipe', 'TIANNENG TNE12-14'],
+                ['Tegangan', '12 V'],
+                ['Kapasitas', '14 Ah'],
+                ['Jenis', 'Deep cycle, AGM GEL']
+            ],
+            'img/Forklift/img 1.jpg': [
+                ['Merek/tipe', 'Delkor 80D 26L'],
+                ['Tegangan', '12 V'],
+                ['Kapasitas', '70 Ah']
+            ],
+            'img/Genset/img 1.jpeg': [
+                ['Merek/tipe', 'GS Premium 95E41R'],
+                ['Tegangan', '12 V'],
+                ['Kapasitas', '100 Ah']
+            ]
+        };
+
+        if (name && category && image && image.startsWith('img/') && !image.split('/').includes('..')) {
+            document.querySelector('#product-image').src = image;
+            document.querySelector('#product-image').alt = name;
+            document.querySelector('#product-category').textContent = category;
+            document.querySelector('#product-name').textContent = name;
+            const specificationList = document.querySelector('#product-specifications');
+            const specifications = specificationsByImage[image] || [];
+
+            specifications.forEach(([label, value]) => {
+                const item = document.createElement('div');
+                const term = document.createElement('dt');
+                const description = document.createElement('dd');
+                item.className = 'specification-item';
+                term.textContent = label;
+                description.textContent = value;
+                item.append(term, description);
+                specificationList.appendChild(item);
+            });
+
+            document.querySelector('#specifications-note').textContent = specifications.length
+                ? 'Detail spesifikasi lainnya dapat dikonfirmasi kepada tim kami.'
+                : 'Informasi spesifikasi belum tersedia. Silakan hubungi kami untuk memastikan detail produk.';
+            document.querySelector('#product-contact').href =
+                `https://wa.me/6282115399000?text=${encodeURIComponent(`Halo, saya ingin bertanya tentang ${name}.`)}`;
+            document.title = `${name} | Priangan Timur Battery`;
+            detail.hidden = false;
+        } else {
+            error.hidden = false;
+        }
+    </script>
+</body>
+
+</html>

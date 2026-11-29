@@ -149,11 +149,17 @@
     border-radius: 10px;
     background: #ffffff;
     box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+    cursor: pointer;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .brand-card:hover {
     box-shadow: 0 20px 38px rgba(15, 23, 42, 0.12);
+}
+
+.brand-card:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 3px;
 }
 
 .brand-image {
@@ -222,15 +228,6 @@
     margin-bottom: 14px;
     color: #657084;
     font-size: 0.74rem;
-}
-
-.brand-info a {
-    display: inline-flex;
-    gap: 7px;
-    color: #1d4ed8;
-    text-decoration: none;
-    font-size: 0.78rem;
-    font-weight: 800;
 }
 
 .catalog-kicker {

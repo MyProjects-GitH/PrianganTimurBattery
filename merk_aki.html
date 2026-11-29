@@ -44,7 +44,7 @@
                 <div class="section-header">
                     <p class="section-kicker">Kategori Produk</p>
                     <h2>Pilih aki yang sesuai dengan kebutuhan Anda</h2>
-                    <div class="catalog-meta"><span><strong>17</strong> pilihan produk</span><span
+                    <div class="catalog-meta"><span><strong>14</strong> pilihan produk</span><span
                             class="meta-divider"></span><span>Siap untuk berbagai kebutuhan</span></div>
                 </div>
 
@@ -80,7 +80,7 @@
 
                     <article class="brand-card" data-category="mobil">
                         <div class="brand-image">
-                            <img src="img/produk-5.jpg" alt="Incoe Premium">
+                            <img src="img/Mobil/img 1.jpeg" alt="Delkor">
                         </div>
                         <div class="brand-caption">
                             <span class="brand-tag">Mobil</span>
@@ -89,7 +89,7 @@
 
                     <article class="brand-card" data-category="mobil">
                         <div class="brand-image">
-                            <img src="img/produk-6.jpg" alt="Incoe Maintenance Free">
+                            <img src="img/Mobil/img 2.png" alt="Delkor EFB">
                         </div>
                         <div class="brand-caption">
                             <span class="brand-tag">Mobil</span>
@@ -98,7 +98,7 @@
 
                     <article class="brand-card" data-category="mobil">
                         <div class="brand-image">
-                            <img src="img/produk-7.jpg" alt="Unibatterie">
+                            <img src="img/Mobil/img 3.jpg" alt="GS Hybrid">
                         </div>
                         <div class="brand-caption">
                             <span class="brand-tag">Mobil</span>
@@ -107,7 +107,7 @@
 
                     <article class="brand-card" data-category="mobil">
                         <div class="brand-image">
-                            <img src="img/produk-8.jpg" alt="GS Premium">
+                            <img src="img/Mobil/img 4.jpg" alt="GS Maintenance Free">
                         </div>
                         <div class="brand-caption">
                             <span class="brand-tag">Mobil</span>
@@ -116,7 +116,7 @@
 
                     <article class="brand-card" data-category="mobil">
                         <div class="brand-image">
-                            <img src="img/produk-9.jpg" alt="Delkor">
+                            <img src="img/Mobil/img 5.jpg" alt="GS Maintenance Free 50th Anniversary">
                         </div>
                         <div class="brand-caption">
                             <span class="brand-tag">Mobil</span>
@@ -125,7 +125,7 @@
 
                     <article class="brand-card" data-category="mobil">
                         <div class="brand-image">
-                            <img src="img/produk-10.jpg" alt="GS Maintenance Free">
+                            <img src="img/Mobil/img 6.jpg" alt="Incoe Gold">
                         </div>
                         <div class="brand-caption">
                             <span class="brand-tag">Mobil</span>
@@ -134,7 +134,16 @@
 
                     <article class="brand-card" data-category="mobil">
                         <div class="brand-image">
-                            <img src="img/produk-11.jpg" alt="GS Maintenance Free">
+                            <img src="img/Mobil/img 7.png" alt="Inobatterie Energia Vincente SMF">
+                        </div>
+                        <div class="brand-caption">
+                            <span class="brand-tag">Mobil</span>
+                        </div>
+                    </article>
+
+                    <article class="brand-card" data-category="mobil">
+                        <div class="brand-image">
+                            <img src="img/Mobil/img 8.jpg" alt="Inobatterie Energia Vincente SMF">
                         </div>
                         <div class="brand-caption">
                             <span class="brand-tag">Mobil</span>
@@ -161,7 +170,7 @@
 
                     <article class="brand-card" data-category="sepeda-listrik">
                         <div class="brand-image">
-                            <img src="img/Sepeda Listrik/img 1.jpg" alt="TIANNENG - 12V 14Ah">
+                            <img src="img/Sepeda Listrik/img 1.jpg" alt="TIANNENG TNE12-25 - 12V 25Ah">
                         </div>
                         <div class="brand-caption">
                             <span class="brand-tag">Sepeda Listrik</span>
@@ -170,7 +179,7 @@
 
                     <article class="brand-card" data-category="motor-listrik">
                         <div class="brand-image">
-                            <img src="img/Motor Listrik/img 1.png" alt="TIANNENG">
+                            <img src="img/Motor Listrik/img 1.png" alt="TIANNENG TNE12-14 - 12V 14Ah">
                         </div>
                         <div class="brand-caption">
                             <span class="brand-tag">Motor Listrik</span>
@@ -188,7 +197,7 @@
 
                     <article class="brand-card" data-category="genset">
                         <div class="brand-image">
-                            <img src="img/Genset/img 1.jpeg" alt="GS PR N100 - 12V 100Ah">
+                            <img src="img/Genset/img 1.jpeg" alt="GS Premium 95E41R - 12V 100Ah">
                         </div>
                         <div class="brand-caption">
                             <span class="brand-tag">Genset</span>
@@ -218,6 +227,11 @@
             const filterSelectedValue = document.querySelector('.filter-selected-value');
             const filterDropdown = document.querySelector('.filter-dropdown');
             const cards = document.querySelectorAll('.brand-card');
+            const productCount = document.querySelector('.catalog-meta strong');
+
+            if (productCount) {
+                productCount.textContent = cards.length;
+            }
 
             function applyFilter(filter) {
                 filterButtons.forEach(btn => {
@@ -248,14 +262,39 @@
                 });
             }
 
-            cards.forEach(card => {
+            cards.forEach((card, index) => {
                 const image = card.querySelector('img');
                 const category = card.querySelector('.brand-tag').textContent;
                 const info = document.createElement('div');
                 info.className = 'brand-info';
                 info.innerHTML =
-                    `<h3>${image.alt}</h3><p>${category} · Konsultasikan ketersediaan</p><a href="https://wa.me/6281234567890" target="_blank" rel="noopener">Tanya produk <span aria-hidden="true">↗</span></a>`;
+                    `<h3>${image.alt}</h3><p>${category} · Klik untuk melihat detail</p>`;
                 card.appendChild(info);
+
+                card.id = `product-card-${index + 1}`;
+                const detailUrl = new URL('detail_aki.html', window.location.href);
+                detailUrl.search = new URLSearchParams({
+                    name: image.alt,
+                    category,
+                    image: image.getAttribute('src')
+                }).toString();
+
+                card.setAttribute('role', 'link');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-label', `Lihat detail ${image.alt}`);
+                card.addEventListener('click', () => {
+                    sessionStorage.setItem('catalog-return-card', card.id);
+                    sessionStorage.setItem('catalog-return-filter',
+                        document.querySelector('.filter-btn.active')?.dataset.filter || 'all');
+                    sessionStorage.setItem('catalog-return-scroll', String(window.scrollY));
+                    window.location.assign(detailUrl);
+                });
+                card.addEventListener('keydown', event => {
+                    if (event.key === 'Enter') {
+                        event.preventDefault();
+                        window.location.assign(detailUrl);
+                    }
+                });
             });
 
             filterButtons.forEach(button => {
@@ -286,6 +325,30 @@
             }
 
             applyFilter('all');
+
+            window.addEventListener('pageshow', () => {
+                const cardId = sessionStorage.getItem('catalog-return-card');
+                if (!cardId) {
+                    return;
+                }
+
+                const filter = sessionStorage.getItem('catalog-return-filter') || 'all';
+                const savedScroll = sessionStorage.getItem('catalog-return-scroll');
+                const card = document.getElementById(cardId);
+
+                applyFilter(filter);
+                window.requestAnimationFrame(() => {
+                    if (savedScroll !== null && Number.isFinite(Number(savedScroll))) {
+                        window.scrollTo(0, Number(savedScroll));
+                    } else if (card) {
+                        card.scrollIntoView({ block: 'center' });
+                    }
+
+                    sessionStorage.removeItem('catalog-return-card');
+                    sessionStorage.removeItem('catalog-return-filter');
+                    sessionStorage.removeItem('catalog-return-scroll');
+                });
+            });
         </script>
 
     </main>
